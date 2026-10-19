@@ -45,6 +45,11 @@ jobs:
         shell: python
         run: |
           import io
+          from pathlib import Path
+          import sys
+
+          # Actions executes Python snippets from a temporary script directory.
+          sys.path.insert(0, str(Path.cwd()))
           import numpy as np
           from matplotlib import rcParams
           from cap_s.gui import ErrorBandViewerApp

@@ -312,3 +312,9 @@ Append-only record of AI agent changes for this workspace.
 - Files: `.github/workflows/cap-s-windows.yml`, `cap-s-studio/build_portable.py`, `cap-s-studio/build_windows.bat`, `cap-s-studio/cap_s.spec`, `cap-s-studio/README_PORTABLE.md`, `README.md`, `CHANGELOG.md`
 - Verification: `actionlint .github/workflows/cap-s-windows.yml` (pass, official actionlint 1.7.12); CAP-S `python -m unittest discover -s tests -q` (pass, 58 tests); `git diff --check` (pass). Windows CI execution and artifact validation will be recorded after the run completes.
 - Limits: The workflow uploads Actions artifacts for 30 days without publishing a GitHub Release. CI checks do not replace recipient visual validation on Windows.
+
+## 2026-10-19 16:40 +08:00 (Asia/Taipei)
+
+- Summary: Add the CAP-S working directory to the Windows GUI smoke step's Python import path, since Actions executes inline Python as a temporary script outside the package directory.
+- Files: `.github/workflows/cap-s-windows.yml`, `CHANGELOG.md`
+- Verification: First Windows Actions run `39224209069` passed 58 unit tests but stopped before packaging with `ModuleNotFoundError: cap_s` in the new inline GUI check. The import-path correction is validated with actionlint and submitted for a fresh Windows run.
