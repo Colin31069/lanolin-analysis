@@ -1,6 +1,6 @@
 # Skin Analysis 工具說明
 
-> **CAP-S 誤差區域圖專用版 [`Cap-s data analysis`](./cap-s-studio/README_PORTABLE.md) 已獨立至 `cap-s-studio/`。** 介面依序顯示「選擇資料夾 → 勾選組別 → 製圖與匯出」，完成目前步驟才顯示下一步，並可返回修改。使用 Python／Tk、預設 Mean ± SEM，可切換 SD，提供 PNG／PDF／SVG／CSV 匯出。支援掃描根目錄本身及往下三層資料夾，以相對路徑區分實驗組。請從該資料夾的 `main.py` 或 `releases/cap-s/1.0.5/` 的 `CapSStudio` 分享包啟動。以下原有文件描述 Skin Analysis；`desktop-tauri` 的 Skin Analysis 安裝檔不具備 CAP-S 誤差帶介面。Windows CAP-S EXE 依使用者選擇，待有原生 Windows 環境再建置。
+> **CAP-S 誤差區域圖專用版 [`Cap-s data analysis`](./cap-s-studio/README_PORTABLE.md) 已獨立至 `cap-s-studio/`。** 介面依序顯示「選擇資料夾 → 勾選組別 → 製圖與匯出」，完成目前步驟才顯示下一步，並可返回修改。使用 Python／Tk、預設 Mean ± SEM，可切換 SD，提供 PNG／PDF／SVG／CSV 匯出。支援掃描根目錄本身及往下三層資料夾，以相對路徑區分實驗組。請從該資料夾的 `main.py` 或 `releases/cap-s/1.0.5/` 的 `CapSStudio` 分享包啟動。以下原有文件描述 Skin Analysis；`desktop-tauri` 的 Skin Analysis 安裝檔不具備 CAP-S 誤差帶介面。Windows CAP-S 1.0.6 提供 GitHub Actions 建置流程與 Artifacts 分享包，詳見專用版文件。
 
 這個專案是一個用 `Tkinter` 與 `Matplotlib` 製作的桌面 GUI 工具，用來瀏覽實驗資料夾、讀取 `.xlsx` 原始電容資料、偵測 drop 時間，並將結果以不同模式繪圖顯示。
 

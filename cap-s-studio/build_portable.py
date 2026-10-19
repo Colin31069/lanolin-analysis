@@ -17,7 +17,7 @@ from pathlib import Path
 from create_demo_data import create_demo_data
 
 PROJECT = Path(__file__).resolve().parent
-VERSION = "1.0.5"
+VERSION = "1.0.6"
 PRODUCT = "CapSStudio"
 
 

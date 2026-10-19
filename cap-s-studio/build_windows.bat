@@ -20,7 +20,7 @@ if errorlevel 1 goto failed
 if errorlevel 1 goto failed
 ".venv-build\Scripts\python.exe" build_portable.py
 if errorlevel 1 goto failed
-echo Ready: ..\releases\cap-s\1.0.5\CapSStudio-Windows.zip
+echo Ready: ..\releases\cap-s\1.0.6\CapSStudio-Windows.zip
 echo Extract the whole ZIP and test CapSStudio.exe with ExampleData before sharing.
 pause
 exit /b 0

@@ -75,6 +75,7 @@ ROOT/
 - **SD**：樣本標準差，使用 `ddof=1`，顯示重複樣本的分散程度。
 - **SEM**：`SD / √n`，顯示平均值的標準誤。兩者都是平均值加減誤差，不是 95% 信賴區間。
 - 每筆樣本先以原有的反應偵測方法對齊至 `t=0`，各組只分析所有納入樣本共有的時間範圍，讓同組曲線全程維持相同 n；不補零，也不延伸較短檔案。組與組之間的時間範圍可能不同。
+- 座標軸負數刻度使用一般負號（例如 `-20`），避免 Windows 部分中文字型將負號顯示成方框；畫面與圖片匯出採用相同設定，數值與時間對齊不變。
 - n=1 時只畫曲線，不畫誤差區域；CSV 中 SD、SEM 與範圍欄位留空。
 
 「進階」可調整取樣間隔、baseline 長度、施加時間與搜尋範圍。預設為 **0.1 秒／20 秒／25 ± 5 秒**；Excel 若使用不同取樣間隔，請先調整。這一版從取樣間隔建立時間軸，不讀取 Excel 的時間欄位。
@@ -93,13 +94,21 @@ ROOT/
 python build_portable.py
 ```
 
-Windows 可直接雙擊 `build_windows.bat`。交付檔預設放在專案的 `releases/cap-s/1.0.5/`，macOS 同時產出 DMG 與 ZIP，附 SHA-256；原始 App 在暫存目錄封裝，避免雲端同步的 Finder 資料影響簽名。打包只保留 TkAgg 繪圖後端，排除 Pandas、SciPy、舊版統計與 Qt/Jupyter；PyInstaller 僅在打包時使用。
+Windows 可直接雙擊 `build_windows.bat`。交付檔預設放在專案的 `releases/cap-s/1.0.6/`，macOS 同時產出 DMG 與 ZIP，附 SHA-256；原始 App 在暫存目錄封裝，避免雲端同步的 Finder 資料影響簽名。打包只保留 TkAgg 繪圖後端，排除 Pandas、SciPy、舊版統計與 Qt/Jupyter；PyInstaller 僅在打包時使用。
 
 ```bash
 python build_portable.py --source-only
 ```
 
-可產出更小的 `releases/cap-s/1.0.5/CapSStudio-source.zip`，供已有 Python 的使用者使用。Windows exe 不能在 macOS 建置或完成原生驗證；分享前，請在 Windows 解壓完整包，使用示範資料確認載入、SD／SEM、圖片及 CSV 匯出。
+可產出更小的 `releases/cap-s/1.0.6/CapSStudio-source.zip`，供已有 Python 的使用者使用。Windows exe 不能在 macOS 建置或完成原生驗證；分享前，請在 Windows 解壓完整包，使用示範資料確認載入、SD／SEM、圖片及 CSV 匯出。
+
+### 從 macOS 使用 GitHub Actions 打包 Windows
+
+`.github/workflows/cap-s-windows.yml` 使用 Windows 2022 x64 與 Python 3.13 執行測試、Tk 負數刻度及 PNG／PDF／SVG 匯出檢查，再製作 Windows 包，驗證 ZIP 雜湊與 EXE 啟動。推送 `feature/cap-s-windows-actions` 分支的程式或 workflow 更新會觸發建置；workflow 合併到預設分支後，也能在 GitHub 的 Actions → Build CAP-S Windows → Run workflow 手動選擇分支執行。
+
+完成後，從該次執行的 Artifacts 下載 `CapSStudio-Windows-<執行序號>`（保留 30 天）。其中 `CapSStudio-Windows.zip` 是要分享的完整 Windows 包；另附原始碼包、`SHA256SUMS.txt`、`manifest.json`、建置 commit／執行網址與套件版本紀錄。不會自動發布 GitHub Release 或覆寫舊版分享包。
+
+請將完整 `CapSStudio-Windows.zip` 交給使用者，解壓後開啟 `CapSStudio.exe`，保留旁邊的 `_internal` 資料夾。CI 的啟動與繪圖檢查不取代收件者實機的視覺驗收，尤其應確認 `-20` 刻度、中文字、SD／SEM 與圖片及 CSV 匯出。
 
 維護者應先在**完整原始碼 Repository** 執行自動化測試，確認分享 ZIP 包含每個 Python 執行模組及所有合成樣本。分享 ZIP 不包含開發用 `tests/` 與測試依賴：
 

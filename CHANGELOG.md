@@ -298,3 +298,17 @@ Append-only record of AI agent changes for this workspace.
 - Files: `releases/cap-s/1.0.5/SOP0006_Cap-s-Analysis操作SOP.docx`, `CHANGELOG.md`
 - Verification: Rendered the document to eight pages and visually reviewed all rendered pages; checked the latest calculation pages in Microsoft Word at 100%; confirmed the screenshot placeholder count is zero, the prior SOP reference file checksum is unchanged, and the package audit retained the reference template parts outside the planned document/style/footer updates and added embedded images.
 - Limits: Only two genuine CapSStudio interface screenshots were available; remaining workflow steps are described in text and no unobserved interface screenshots were fabricated.
+
+## 2026-10-19 16:32 +08:00 (Asia/Taipei)
+
+- Summary: Use ASCII minus signs for CAP-S axis tick labels to avoid missing Unicode minus glyphs with some Windows CJK fonts. Preserve negative times, analysis results, and existing Chinese font selection.
+- Files: `cap-s-studio/cap_s/gui.py`, `cap-s-studio/README_PORTABLE.md`, `CHANGELOG.md`
+- Verification: From `cap-s-studio`, `env PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/private/tmp/cap-s-minus-mpl '../Python version/.venv-gui/bin/python3' -B -m unittest discover -s tests -q` (pass; 58 tests). Agg rendering smoke check with `axes.unicode_minus=False` confirmed ASCII negative ticks on both axes and successful in-memory PNG/PDF/SVG exports. In-memory compilation of `main.py` and `cap_s/*.py` passed.
+- Limits: Native macOS Tk smoke launch terminated with signal 6 in this execution environment; GUI validation remains incomplete. No Windows runtime was available, so no Windows EXE was built or verified. Existing release packages were preserved.
+
+## 2026-10-19 16:37 +08:00 (Asia/Taipei)
+
+- Summary: Added a GitHub Actions Windows 2022 x64 build for CAP-S 1.0.6, including the ASCII tick-minus fix. Run unit tests and Tk rendering/export checks before packaging; verify delivery hashes and packaged EXE startup, then upload a complete sharing package with build provenance. Preserve the 1.0.5 release files.
+- Files: `.github/workflows/cap-s-windows.yml`, `cap-s-studio/build_portable.py`, `cap-s-studio/build_windows.bat`, `cap-s-studio/cap_s.spec`, `cap-s-studio/README_PORTABLE.md`, `README.md`, `CHANGELOG.md`
+- Verification: `actionlint .github/workflows/cap-s-windows.yml` (pass, official actionlint 1.7.12); CAP-S `python -m unittest discover -s tests -q` (pass, 58 tests); `git diff --check` (pass). Windows CI execution and artifact validation will be recorded after the run completes.
+- Limits: The workflow uploads Actions artifacts for 30 days without publishing a GitHub Release. CI checks do not replace recipient visual validation on Windows.

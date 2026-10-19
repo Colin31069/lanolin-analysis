@@ -37,6 +37,6 @@ if sys.platform == "darwin":
         collection,
         name="CapSStudio.app",
         bundle_identifier="local.cap-s.studio",
-        version="1.0.5",
+        version="1.0.6",
         info_plist={"NSHighResolutionCapable": True, "CFBundleDisplayName": "Cap-s data analysis", "CFBundleName": "Cap-s data analysis"},
     )

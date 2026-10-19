@@ -87,6 +87,8 @@ class ErrorBandViewerApp(tk.Tk):
         from matplotlib import rcParams
         from matplotlib.font_manager import fontManager
 
+        # Use ASCII minus for tick labels; some Windows CJK fonts lack U+2212.
+        rcParams["axes.unicode_minus"] = False
         available_fonts = {font.name for font in fontManager.ttflist}
         for font in ("Microsoft JhengHei", "PingFang TC", "PingFang HK", "Heiti TC", "Noto Sans CJK TC", "Arial Unicode MS"):
             if font in available_fonts:
