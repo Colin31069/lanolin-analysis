@@ -318,3 +318,10 @@ Append-only record of AI agent changes for this workspace.
 - Summary: Add the CAP-S working directory to the Windows GUI smoke step's Python import path, since Actions executes inline Python as a temporary script outside the package directory.
 - Files: `.github/workflows/cap-s-windows.yml`, `CHANGELOG.md`
 - Verification: First Windows Actions run `39224209069` passed 58 unit tests but stopped before packaging with `ModuleNotFoundError: cap_s` in the new inline GUI check. The import-path correction is validated with actionlint and submitted for a fresh Windows run.
+
+## 2026-10-19 16:45 +08:00 (Asia/Taipei)
+
+- Summary: Built and downloaded the CAP-S 1.0.6 Windows x64 sharing package through GitHub Actions. The complete EXE ZIP and source ZIP are saved under `releases/cap-s/1.0.6/` with checksums, manifest, README, build provenance, and installed dependency versions.
+- Files: `CHANGELOG.md`; generated delivery files in `releases/cap-s/1.0.6/` (ignored by Git).
+- Verification: Windows Actions run `39224401540` on commit `1753b6d56c1274eb92a49ee15ac01d04764febfd` succeeded: 58 unit tests, actual Tk rendering with Microsoft JhengHei, ASCII negative tick labels on both axes, SD/SEM PNG/PDF/SVG exports, ZIP hashes, and packaged EXE remaining running for 10 seconds. Local download matched the artifact bytes and manifest SHA-256 values; ZIP integrity, Windows x64 PE header, `_internal` dependencies, and inclusion of the minus fix in source ZIP all passed. Windows ZIP SHA-256: `310f1aa305fcd569a8577848afe05d124cd74d5a654f55da4bf0a0965816b1e6`.
+- Limits: Recipient visual validation with real experiment files remains required. Built on the independent `feature/cap-s-windows-actions` branch; no main/beta merge or GitHub Release publication was performed.
